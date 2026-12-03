@@ -1,0 +1,77 @@
+# Monochrome, low-RAM Noctalia setup for MangoWM.
+
+[shell]
+corner_radius_scale = 0.0
+font_family = "Iosevka Nerd Font"
+time_format = "{:%-I:%M %p}"
+date_format = "%a %Y-%m-%d"
+polkit_agent = true
+telemetry_enabled = false
+setup_wizard_enabled = false
+
+[shell.greeter_sync]
+auto_sync = true
+
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "custom"
+custom_palette = "Monochrome"
+pure_black_dark = true
+sync_color_scheme = true
+
+[theme.templates]
+builtin_ids = ["luciole"]
+
+[wallpaper]
+directory = "/home/water/Pictures/wall"
+fill_mode = "crop"
+transition = ["fade"]
+transition_duration = 300.0
+transition_on_startup = false
+
+[bar.default]
+position = "top"
+thickness = 21
+margin_edge = 0
+margin_ends = 0
+margin_opposite_edge = 0
+padding = 6
+widget_spacing = 2
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
+capsule = false
+start = ["workspaces"]
+center = ["media"]
+end = ["tray", "volume", "bluetooth", "network", "brightness", "battery", "clock", "session"]
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+tooltip_format = "{:%a %Y-%m-%d}"
+
+[widget.network]
+show_label = false
+
+[theme.templates.user.noctalia-papirus]
+input_path  = "~/.config/noctalia/templates/Noctalia-Papirus.sh"
+output_path = "~/.cache/noctalia/Noctalia-Papirus-apply.sh"
+post_hook   = "bash ~/.cache/noctalia/Noctalia-Papirus-apply.sh"
+
+[theme.templates.user.obsidian_lifeos]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/obsidian-lifeos.css"
+output_path = "/home/water/Documents/LifeOS/.obsidian/snippets/noctalia-sync.css"
+hook_async = false
+
+[theme.templates.user.limusic]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/limusic-matugen.css"
+output_path = "$XDG_CONFIG_HOME/limusic/matugen.css"
+
+[hooks]
+colors_changed = ["/home/water/.local/bin/sylla-sync-colors.py", "/home/water/.local/bin/spotify-sync-colors.py" ]
+theme_mode_changed = ["/home/water/.local/bin/sylla-sync-colors.py", "/home/water/.local/bin/spotify-sync-colors.py" ]

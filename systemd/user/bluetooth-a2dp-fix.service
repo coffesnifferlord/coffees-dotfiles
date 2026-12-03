@@ -1,0 +1,13 @@
+[Unit]
+Description=Auto-heal Bluetooth A2DP for ZEB-THUNDER PRO
+After=wireplumber.service pipewire.service bluetooth.service
+Wants=wireplumber.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 5
+ExecStart=%h/.local/bin/fix-bluetooth-a2dp.sh
+RemainAfterExit=no
+
+[Install]
+WantedBy=default.target

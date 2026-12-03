@@ -1,0 +1,19 @@
+{
+  "settings.art_size.label": "Album art size",
+  "settings.art_size.description": "Width and height of the cover in the dropdown, in pixels.",
+  "settings.show_album.label": "Show album name",
+  "settings.show_album.description": "Show the album under the artist in the dropdown.",
+  "settings.max_length.label": "Maximum title length",
+  "settings.max_length.description": "Longer titles in the bar are cut with an ellipsis.",
+  "settings.show_glyph.label": "Show play/pause icon",
+  "settings.show_glyph.description": "Show a small play or pause icon before the title in the bar.",
+  "panel.nothing_playing": "Nothing playing",
+  "panel.nothing_hint": "Start music in any media player and it will show up here.",
+  "panel.previous": "Previous",
+  "panel.next": "Next",
+  "panel.play": "Play",
+  "panel.pause": "Pause",
+  "panel.unknown_title": "Unknown title",
+  "widget.tooltip.player": "Player",
+  "widget.tooltip.album": "Album"
+}

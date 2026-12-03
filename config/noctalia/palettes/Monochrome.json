@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "base": "Monochrome",
+  "dark": {
+    "primary": "#aaaaaa",
+    "on_primary": "#000000",
+    "secondary": "#888888",
+    "on_secondary": "#000000",
+    "tertiary": "#cccccc",
+    "on_tertiary": "#000000",
+    "error": "#dddddd",
+    "on_error": "#000000",
+    "surface": "#000000",
+    "on_surface": "#dddddd",
+    "surface_container": "#000000",
+    "on_surface_variant": "#aaaaaa",
+    "outline_variant": "#555555",
+    "shadow": "#000000",
+    "hover": "#222222",
+    "on_hover": "#ffffff",
+    "terminal": {
+      "background": "#000000",
+      "foreground": "#dddddd",
+      "cursor": "#dddddd",
+      "cursor_text": "#000000",
+      "selection_bg": "#dddddd",
+      "selection_fg": "#000000",
+      "normal": {
+        "black": "#000000",
+        "red": "#999999",
+        "green": "#999999",
+        "yellow": "#bbbbbb",
+        "blue": "#999999",
+        "magenta": "#bbbbbb",
+        "cyan": "#bbbbbb",
+        "white": "#dddddd"
+      },
+      "bright": {
+        "black": "#666666",
+        "red": "#cccccc",
+        "green": "#cccccc",
+        "yellow": "#ffffff",
+        "blue": "#cccccc",
+        "magenta": "#ffffff",
+        "cyan": "#ffffff",
+        "white": "#ffffff"
+      }
+    }
+  }
+}

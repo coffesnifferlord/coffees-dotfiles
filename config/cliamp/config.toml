@@ -1,0 +1,7 @@
+provider = "ytmusic"
+theme = ""
+
+[ytmusic]
+enabled = true
+cookies_from = "firefox:/home/water/.config/librewolf/librewolf/3y7z3b56.default-release"
+expand_playlist = true

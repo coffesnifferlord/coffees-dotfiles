@@ -1,0 +1,3 @@
+#!/bin/sh
+# Spotify with a local debugging port for live theme color updates.
+exec /usr/bin/spotify --remote-debugging-port=9222 --remote-allow-origins='*' "$@"

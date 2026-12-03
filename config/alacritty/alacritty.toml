@@ -1,0 +1,13 @@
+[general]
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
+# Pixel font for sylla/cava; opacity matches kitty.
+[window]
+opacity = 0.8
+
+[font]
+size = 12.0
+
+[font.normal]
+family = "Terminus"
+style = "Regular"

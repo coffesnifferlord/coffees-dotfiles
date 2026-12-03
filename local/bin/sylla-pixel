@@ -1,0 +1,3 @@
+#!/bin/sh
+# Launch sylla in alacritty with the Terminus pixel font.
+exec /usr/bin/alacritty -e /home/water/.local/bin/sylla "$@"

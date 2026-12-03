@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pick an entry from cliphist history with fuzzel and copy it to the clipboard.
+set -eu
+
+entry=$(cliphist list | fuzzel --dmenu --prompt "Clipboard: ") || exit 0
+[ -n "$entry" ] || exit 0
+
+printf '%s' "$entry" | cliphist decode | wl-copy

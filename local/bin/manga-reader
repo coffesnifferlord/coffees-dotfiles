@@ -1,0 +1,9 @@
+#!/bin/sh
+# Manga/manhua reader: Helium (Chromium) with ChromMangaTranslator preloaded.
+# Uses a dedicated profile so the extension is always active and your main
+# Helium profile stays untouched. Pass a URL to open it directly, e.g.:
+#   manga-reader "https://example.com/read/whatever"
+exec /opt/helium-browser-bin/helium \
+  --user-data-dir="$HOME/.config/helium-manga" \
+  --load-extension="$HOME/ChromMangaTranslator" \
+  "$@"

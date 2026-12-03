@@ -1,0 +1,66 @@
+id           = "water/media-dropdown"
+name         = "Media Dropdown"
+version      = "1.0.0"
+plugin_api   = 51
+author       = "water"
+license      = "MIT"
+icon         = "music"
+description  = "Click the media title in the bar to drop down album art, a seek bar and playback controls."
+tags         = ["Bar", "Panel", "Audio"]
+dependencies = ["playerctl"]
+
+# ---- plugin-level settings (Settings -> Plugins -> gear) ----------------------
+
+[[setting]]
+key             = "art_size"
+type            = "int"
+label_key       = "settings.art_size.label"
+description_key = "settings.art_size.description"
+default         = 96
+min             = 64
+max             = 320
+step            = 8
+
+[[setting]]
+key             = "show_album"
+type            = "bool"
+label_key       = "settings.show_album.label"
+description_key = "settings.show_album.description"
+default         = false
+
+# ---- bar widget: the media title; left click opens the dropdown ----------------
+
+[[widget]]
+id    = "title"
+entry = "widget.luau"
+
+  [widget.actions]
+  left  = "panel-toggle water/media-dropdown:player"
+  right = "media toggle"
+
+  [[widget.setting]]
+  key             = "max_length"
+  type            = "int"
+  label_key       = "settings.max_length.label"
+  description_key = "settings.max_length.description"
+  default         = 48
+  min             = 12
+  max             = 120
+
+  [[widget.setting]]
+  key             = "show_glyph"
+  type            = "bool"
+  label_key       = "settings.show_glyph.label"
+  description_key = "settings.show_glyph.description"
+  default         = false
+
+# ---- the dropdown itself -------------------------------------------------------
+
+[[panel]]
+id              = "player"
+entry           = "panel.luau"
+width           = 320
+height          = "content"
+max_height      = 420
+placement       = "attached"
+open_near_click = true
