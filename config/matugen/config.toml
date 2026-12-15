@@ -1,0 +1,11 @@
+# Matugen -> Noctalia (Matugen custom palette) + luciole
+[config]
+
+[templates.noctalia-palette]
+input_path = '~/.config/matugen/templates/noctalia-palette.json'
+output_path = '~/.config/noctalia/palettes/Matugen.json'
+post_hook = 'nohup noctalia msg color-scheme-set custom Matugen >/dev/null 2>&1 &'
+
+[templates.luciole]
+input_path = '~/.config/matugen/templates/luciole-colors.toml'
+output_path = '~/.config/luciole/colors.toml'

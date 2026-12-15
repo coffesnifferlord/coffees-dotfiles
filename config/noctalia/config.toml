@@ -16,19 +16,16 @@ auto_sync = true
 mode = "dark"
 shell_mode = "follow"
 source = "custom"
-custom_palette = "Monochrome"
+custom_palette = "Matugen"
 pure_black_dark = true
 sync_color_scheme = true
-
-[theme.templates]
-builtin_ids = ["luciole"]
 
 [wallpaper]
 directory = "/home/water/Pictures/wall"
 fill_mode = "crop"
-transition = ["fade"]
-transition_duration = 300.0
-transition_on_startup = false
+transition = ["crt"]
+transition_duration = 1700.0
+transition_on_startup = true
 
 [bar.default]
 position = "top"
@@ -58,6 +55,9 @@ tooltip_format = "{:%a %Y-%m-%d}"
 [widget.network]
 show_label = false
 
+[widget.anime]
+type = "water/anime-tracker:widget"
+
 [theme.templates.user.noctalia-papirus]
 input_path  = "~/.config/noctalia/templates/Noctalia-Papirus.sh"
 output_path = "~/.cache/noctalia/Noctalia-Papirus-apply.sh"
@@ -66,12 +66,13 @@ post_hook   = "bash ~/.cache/noctalia/Noctalia-Papirus-apply.sh"
 [theme.templates.user.obsidian_lifeos]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/obsidian-lifeos.css"
 output_path = "/home/water/Documents/LifeOS/.obsidian/snippets/noctalia-sync.css"
-hook_async = false
+hook_async = true
 
 [theme.templates.user.limusic]
 input_path  = "$XDG_CONFIG_HOME/noctalia/templates/limusic-matugen.css"
 output_path = "$XDG_CONFIG_HOME/limusic/matugen.css"
 
 [hooks]
-colors_changed = ["/home/water/.local/bin/sylla-sync-colors.py", "/home/water/.local/bin/spotify-sync-colors.py" ]
-theme_mode_changed = ["/home/water/.local/bin/sylla-sync-colors.py", "/home/water/.local/bin/spotify-sync-colors.py" ]
+wallpaper_changed = ["nohup \"$HOME/.local/bin/matugen-sync.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
+colors_changed = ["/home/water/.local/bin/spicetify-sync-noctalia.py", "/home/water/.local/bin/kk-sync-colors.py", "/home/water/.local/bin/pacseek-sync-noctalia.py"]
+theme_mode_changed = ["/home/water/.local/bin/spicetify-sync-noctalia.py", "/home/water/.local/bin/kk-sync-colors.py"]

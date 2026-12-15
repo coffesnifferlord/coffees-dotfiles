@@ -1,0 +1,9 @@
+{
+  "settings.username.label": "AniList username",
+  "settings.username.description": "Public AniList username whose CURRENT anime list is tracked.",
+  "settings.poll_minutes.label": "Refresh interval (minutes)",
+  "settings.poll_minutes.description": "How often to ask AniList for airing dates.",
+  "widget.loading": "Anime · loading",
+  "widget.empty": "Anime · no upcoming",
+  "widget.tooltip.title": "Next anime airings"
+}
