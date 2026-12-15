@@ -55,9 +55,6 @@ tooltip_format = "{:%a %Y-%m-%d}"
 [widget.network]
 show_label = false
 
-[widget.anime]
-type = "water/anime-tracker:widget"
-
 [theme.templates.user.noctalia-papirus]
 input_path  = "~/.config/noctalia/templates/Noctalia-Papirus.sh"
 output_path = "~/.cache/noctalia/Noctalia-Papirus-apply.sh"

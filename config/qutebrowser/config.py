@@ -7,5 +7,6 @@ config.source('noctalia/colors.py')
 
 # Avoid stealing window focus when Noctalia sends :config-source via IPC.
 c.new_instance_open_target = 'tab-silent'
+c.auto_save.session = True
 
 config.load_autoconfig(True)
