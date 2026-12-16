@@ -68,8 +68,21 @@ hook_async = true
 [theme.templates.user.limusic]
 input_path  = "$XDG_CONFIG_HOME/noctalia/templates/limusic-matugen.css"
 output_path = "$XDG_CONFIG_HOME/limusic/matugen.css"
+enabled = false
+
+[theme.templates.user.qutebrowser_startpage]
+input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
+output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
 wallpaper_changed = ["nohup \"$HOME/.local/bin/matugen-sync.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
 colors_changed = ["/home/water/.local/bin/spicetify-sync-noctalia.py", "/home/water/.local/bin/kk-sync-colors.py", "/home/water/.local/bin/pacseek-sync-noctalia.py"]
 theme_mode_changed = ["/home/water/.local/bin/spicetify-sync-noctalia.py", "/home/water/.local/bin/kk-sync-colors.py"]
+
+[theme.templates.user.vscode]
+input_path  = "~/.config/noctalia/templates/vscode.json"
+output_path = [
+  "~/.vscode-oss/extensions/noctalia.noctaliatheme-0.0.5-universal/themes/NoctaliaTheme-color-theme.json",
+  "~/.vscode-oss/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json",
+]
+

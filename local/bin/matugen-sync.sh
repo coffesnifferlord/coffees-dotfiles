@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Generate Matugen palette from current Noctalia wallpaper.
+# Generate the Matugen palette from the current Noctalia wallpaper.
+# Runs detached (nohup ... &) from the wallpaper_changed hook, so it never
+# blocks the compositor; flock serializes rapid wallpaper changes.
 set -eu
 
 STATE="$HOME/.local/state/noctalia/settings.toml"
 
-# Serialize concurrent runs (e.g. fast wallpaper changes) so the final palette
-# always matches the final wallpaper.
 LOCK="$HOME/.cache/noctalia/matugen-sync.lock"
 mkdir -p "$(dirname "$LOCK")"
 exec 9>"$LOCK"
@@ -15,20 +15,12 @@ wall="${1:-${NOCTALIA_WALLPAPER_PATH:-}}"
 if [ -z "$wall" ] && [ -f "$STATE" ]; then
   wall=$(python3 - "$STATE" <<'PY'
 import sys, tomllib
-path = sys.argv[1]
-with open(path, 'rb') as f:
+with open(sys.argv[1], 'rb') as f:
     d = tomllib.load(f)
 wp = d.get('wallpaper', {})
-for k in ('monitors',):
-    v = wp.get(k, {})
-    if isinstance(v, dict):
-        for m in ('eDP-1',):
-            p = (v.get(m) or {}).get('path')
-            if p:
-                print(p); raise SystemExit
-        for m, vv in v.items():
-            if isinstance(vv, dict) and vv.get('path'):
-                print(vv['path']); raise SystemExit
+for m, vv in (wp.get('monitors') or {}).items():
+    if isinstance(vv, dict) and vv.get('path'):
+        print(vv['path']); raise SystemExit
 for k in ('last', 'default'):
     p = (wp.get(k) or {}).get('path')
     if p:
@@ -42,7 +34,9 @@ if [ -z "$wall" ] || [ ! -f "$wall" ]; then
   exit 0
 fi
 
-matugen image "$wall" -t scheme-smart -m dark --source-color-index 0 -c "$HOME/.config/matugen/config.toml" >/dev/null 2>&1 || {
+# --source-color-index 0: always take the most dominant source color.
+# No terminal is attached to hooks, so matugen must never prompt.
+matugen image "$wall" --source-color-index 0 >/dev/null 2>&1 || {
   echo "matugen-sync: matugen failed" >&2
   exit 0
 }
