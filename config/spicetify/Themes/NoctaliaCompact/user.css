@@ -2,6 +2,7 @@
   --spice-main-elevated: var(--spice-main);
   --spice-highlight: var(--spice-main-secondary);
   --spice-highlight-elevated: var(--spice-main-secondary);
+  --mango-radius: 4px;
 }
 /* 
 -------------
@@ -27,7 +28,7 @@ TOPBAR
 /* topbar navigation items*/
 .main-topBar-topbarContentWrapper a {
   transition-duration: 0.3s;
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
 }
 
 /* smooth topbar background colour */
@@ -121,7 +122,7 @@ NAVBAR
 
 /* change colors of active tab */
 .main-yourLibraryX-navLink {
-    border-radius: 8px;
+    border-radius: var(--mango-radius);
     margin: 6px 0;
     padding: 0 10px;
 }
@@ -194,7 +195,7 @@ PLAYBACK BAR
 
 /* round cover art when collapsed */
 .main-coverSlotCollapsed-container .cover-art-image {
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
   transition-duration: 0.15s;
 }
 
@@ -212,7 +213,7 @@ PLAYBACK BAR
   transition-duration: 0.3s;
   background-color: rgba(var(--spice-rgb-sidebar),.5);
   box-shadow: 0 0 20px 20px rgba(var(--spice-rgb-sidebar),.5);
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
   z-index: -1;
 }
 
@@ -352,7 +353,7 @@ MAIN VIEW
 
 /* change input box appearance */
 input {
-  border-radius: 8px !important;
+  border-radius: var(--mango-radius) !important;
   padding: 6px 10px 6px 48px;
   color: var(--spice-text) !important;
 }
@@ -377,7 +378,7 @@ input {
 
 /* change playlist image border-radius */
 .main-entityHeader-image {
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
 }
 
 /* change playing icon from gif to svg */
@@ -399,7 +400,7 @@ input {
 /* change appearance of 'playlist' tag  */
 .main-entityHeader-subtitle.main-entityHeader-small.main-entityHeader-uppercase.main-entityHeader-bold {
   border: 2px var(--spice-text) solid;
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
   width: fit-content;
   display: inline;
   text-align: center;
@@ -408,7 +409,7 @@ input {
 
 /* change appearance of 'follow' button  */
 .artist-artistOverview-overview .main-actionBar-ActionBarRow > button:first-of-type {
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
   border: 2px solid var(--spice-button);
 }
 
@@ -493,7 +494,7 @@ a.x-heroCategoryCard-HeroCategoryCard {
 
 .x-sortBox-sortDropdown {
   background-color: var(--spice-main-secondary) !important;
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
 }
 
 [dir="ltr"] .main-actionBar-ActionBarRow > :first-child {
@@ -503,7 +504,7 @@ a.x-heroCategoryCard-HeroCategoryCard {
 .x-filterBox-expandButton:focus,
 .x-filterBox-expandButton:hover {
   background-color: var(--spice-main-secondary) !important;
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
 }
 
 .x-sortBox-sortDropdown,
@@ -548,7 +549,7 @@ a.x-heroCategoryCard-HeroCategoryCard {
 /* change appearance of verified artist badge */
 .main-entityHeader-headerText > span:first-child {
   border: 0.25em  solid var(--spice-text);
-  border-radius: 0.5em;
+  border-radius: var(--mango-radius);
   width: fit-content;
   gap: 0px;
   text-align: center;
@@ -670,7 +671,7 @@ NEW HOME LAYOUT
 ---------------
 */
 .main-topBar-navLinks a {
-  border-radius: 8px;
+  border-radius: var(--mango-radius);
   color: var(--spice-text);
   background-color: var(--spice-main-secondary);
 }
@@ -824,7 +825,7 @@ div:has(> div > div > [data-encore-id="card"]) {
   padding: 0 8px !important;
   z-index: 30 !important;
   background: var(--spice-player) !important;
-  border-radius: 10px !important;
+  border-radius: var(--mango-radius) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
 }
 .main-nowPlayingBar-container,
@@ -853,7 +854,7 @@ div:has(> div > div > [data-encore-id="card"]) {
   width: 760px !important;
   max-width: 92% !important;
   margin: 0 auto !important;
-  border-radius: 12px !important;
+  border-radius: var(--mango-radius) !important;
 }
 
 /* --- Sidebar: follow Spotify's own --left-sidebar-width variable so the
