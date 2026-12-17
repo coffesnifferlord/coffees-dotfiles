@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Start (or restart) the keyboard audio bars effect in white (no palette sync).
+set -u
+
+STATE="$HOME/.local/state/kk"
+LAUNCHER="$HOME/.local/bin/keyboardrgb"
+mkdir -p "$STATE"
+
+color="${KK_COLOR:-ffffff}"   # default white; override with KK_COLOR if desired
+
+pid_file="$STATE/pid"
+old_pid=""
+[ -f "$pid_file" ] && old_pid=$(cat "$pid_file")
+if [ -n "$old_pid" ] && kill -0 "$old_pid" 2>/dev/null; then
+    kill "$old_pid" 2>/dev/null
+    for _ in $(seq 1 20); do
+        kill -0 "$old_pid" 2>/dev/null || break
+        sleep 0.1
+    done
+fi
+
+setsid "$LAUNCHER" audio --mode single --color "$color" --effect bars \
+    >/dev/null 2>&1 </dev/null &
+pid=$!
+echo "$pid" > "$pid_file"
+echo "$color" > "$STATE/color"
+echo "keyboard bars: #$color (pid $pid)"
