@@ -65,7 +65,7 @@ input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
-wallpaper_changed = ["nohup \"$HOME/.local/bin/matugen-sync.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
+wallpaper_changed = []
 colors_changed = []
 theme_mode_changed = []
 
