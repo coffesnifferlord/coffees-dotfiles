@@ -1,0 +1,12 @@
+[Unit]
+Description=Restart Lumen when a new Steam session starts
+After=lumen.service graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/lumen-session-watch.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
