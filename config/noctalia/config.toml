@@ -15,8 +15,8 @@ auto_sync = true
 [theme]
 mode = "dark"
 shell_mode = "follow"
-source = "custom"
-custom_palette = "Matugen"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
 pure_black_dark = true
 sync_color_scheme = true
 
