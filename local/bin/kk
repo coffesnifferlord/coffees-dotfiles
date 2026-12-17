@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
-# Start (or restart) the keyboard audio bars effect in white (no palette sync).
+# Start (or restart) the keyboard audio bars effect using Noctalia's primary color.
 set -u
 
+PALETTE="$HOME/.config/luciole/colors.toml"
 STATE="$HOME/.local/state/kk"
 LAUNCHER="$HOME/.local/bin/keyboardrgb"
 mkdir -p "$STATE"
 
-color="${KK_COLOR:-ffffff}"   # default white; override with KK_COLOR if desired
+color="${KK_COLOR:-}"
+if [ -z "$color" ]; then
+  color=$(python3 - "$PALETTE" <<'PY'
+import sys, tomllib
+with open(sys.argv[1], "rb") as f:
+    print(tomllib.load(f)["colors"]["primary"].lstrip("#")[:6].lower())
+PY
+  ) || exit 1
+fi
 
 pid_file="$STATE/pid"
 old_pid=""

@@ -66,7 +66,7 @@ output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
 wallpaper_changed = []
-colors_changed = []
-theme_mode_changed = []
+colors_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
+theme_mode_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
 
 
