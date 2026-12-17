@@ -1,0 +1,18 @@
+[Unit]
+Description=Lumen (LuaTools sidecar)
+Documentation=https://gitlab.com/rafiekun-lab/lumen
+StartLimitIntervalSec=300
+StartLimitBurst=20
+
+[Service]
+Type=simple
+Environment=LUMEN_LUA_DIR=%h/.local/share/Lumen/lua
+Environment=LUMEN_BACKEND_DIR=%h/.local/share/Lumen/luatools/backend
+Environment=LUMEN_STEAM_GRACE=120
+Environment=SLSSTEAM_AUDIT_BINDALL=1
+ExecStart=%h/.local/share/Lumen/lumen
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
