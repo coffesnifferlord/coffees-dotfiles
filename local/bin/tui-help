@@ -21,6 +21,7 @@ entry fastfetch    "System info / logo print"                            "fastfe
 entry mirador      "Personal information dashboard for the terminal"     "mirador"
 
 # Files / editing / search
+entry lazygit      "Git interface: commit, push, pull, branches"          "lazygit"
 entry nvim         "Text editor (Neovim)"                                "nvim"
 entry yazi         "Terminal file manager"                               "yazi"
 entry fzf          "Fuzzy finder for files, history, command output"     "fzf"
