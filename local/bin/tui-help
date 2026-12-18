@@ -18,6 +18,7 @@ entry btop         "System monitor: CPU, RAM, disks, network, processes" "btop"
 entry htop         "Interactive process viewer / killer"                 "htop"
 entry cava         "Terminal audio spectrum visualizer"                  "cava"
 entry fastfetch    "System info / logo print"                            "fastfetch"
+entry mirador      "Personal information dashboard for the terminal"     "mirador"
 
 # Files / editing / search
 entry nvim         "Text editor (Neovim)"                                "nvim"
