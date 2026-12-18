@@ -65,6 +65,10 @@ input_path = "$XDG_CONFIG_HOME/noctalia/templates/obsidian-lifeos.css"
 output_path = "/home/water/Documents/LifeOS/.obsidian/snippets/noctalia-sync.css"
 hook_async = true
 
+[theme.templates.user.dooit]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/dooit.py"
+output_path = "$XDG_CONFIG_HOME/dooit/config.py"
+
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"

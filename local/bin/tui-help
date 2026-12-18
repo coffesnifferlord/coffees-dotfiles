@@ -22,6 +22,7 @@ entry mirador      "Personal information dashboard for the terminal"     "mirado
 
 # Files / editing / search
 entry lazygit      "Git interface: commit, push, pull, branches"          "lazygit"
+entry dooit        "Terminal todo / task manager"                      "dooit"
 entry nvim         "Text editor (Neovim)"                                "nvim"
 entry yazi         "Terminal file manager"                               "yazi"
 entry fzf          "Fuzzy finder for files, history, command output"     "fzf"
