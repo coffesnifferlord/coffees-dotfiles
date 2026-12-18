@@ -41,14 +41,15 @@ autoload -Uz compinit && compinit -C
 
 
 
-
 # >>> lyrics launcher >>>
-lyrics() { "/home/water/lyrics/install.sh" "$@"; }
+# (removed stale lyrics() wrapper that pointed at a deleted install.sh checkout and shadowed ~/.local/bin/lyrics)
 # <<< lyrics launcher <<<
 export PATH="$HOME/.local/bin:$PATH"
 
-# Added by Steam Tool Manager (stm)
-fpath=("$HOME/.zfunc" $fpath)
+alias kk="/home/water/.local/bin/kk"
+alias kkk="/home/water/.local/bin/kkk"
+alias ff="fastfetch"
+alias help="/home/water/.local/bin/tui-help"
 
-# SLSsteam: Add wrapper to PATH
-export PATH="$HOME/.local/share/SLSsteam/path:$PATH"
+# Cloudflare WARP
+alias warp='warp-cli'

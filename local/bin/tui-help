@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# "help" - quick reference of the terminal/TUI apps installed on this machine.
+# Entries are only shown if their binary is actually present.
+
+printf '\n\033[1mTUI / terminal apps installed\033[0m\n'
+printf '%0.s─' {1..86}; printf '\n'
+printf '%-16s %-52s %s\n' "APP" "WHAT IT DOES" "RUN"
+printf '%0.s─' {1..86}; printf '\n'
+
+entry() {
+  local cmd="$1" what="$2" usage="$3"
+  command -v "$cmd" >/dev/null 2>&1 || return 0
+  printf '%-16s %-52s %s\n' "$cmd" "$what" "$usage"
+}
+
+# Monitoring / system
+entry btop         "System monitor: CPU, RAM, disks, network, processes" "btop"
+entry htop         "Interactive process viewer / killer"                 "htop"
+entry cava         "Terminal audio spectrum visualizer"                  "cava"
+entry fastfetch    "System info / logo print"                            "fastfetch"
+
+# Files / editing / search
+entry nvim         "Text editor (Neovim)"                                "nvim"
+entry yazi         "Terminal file manager"                               "yazi"
+entry fzf          "Fuzzy finder for files, history, command output"     "fzf"
+
+# Learning / reference
+entry gtypist      "Typing tutor / keyboard practice lessons"            "gtypist"
+entry dt           "Dictionary lookup (dictionary-tui)"                  "dt <word>"
+entry wiki-tui     "Wikipedia browser"                                   "wiki-tui"
+entry obsidian-tui "Browse/edit an Obsidian vault in the terminal"       "obsidian-tui <vault>"
+entry youtube-tui  "Browse/play YouTube in the terminal (needs mpv)"     "youtube-tui"
+
+# Music / media
+entry moc          "Console audio player"                                "moc"
+entry lyrics       "Terminal lyrics display"                             "lyrics"
+entry sptlrx       "Spotify lyrics in the terminal"                      "sptlrx"
+
+printf '\n'
+printf 'Tip: run a command with --help for its own options.\n\n'
