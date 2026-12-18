@@ -33,7 +33,7 @@ entry obsidian-tui "Browse/edit an Obsidian vault in the terminal"       "obsidi
 entry youtube-tui  "Browse/play YouTube in the terminal (needs mpv)"     "youtube-tui"
 
 # Music / media
-entry moc          "Console audio player"                                "moc"
+entry cybercenter  "Terminal control-wall / status dashboard"             "cybercenter"
 entry lyrics       "Terminal lyrics display"                             "lyrics"
 entry sptlrx       "Spotify lyrics in the terminal"                      "sptlrx"
 
