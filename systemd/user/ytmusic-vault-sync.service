@@ -1,6 +1,0 @@
-[Unit]
-Description=Sync YouTube Music library into LifeOS vault
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 /home/water/.local/bin/ytmusic-vault-sync.py
