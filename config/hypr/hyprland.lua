@@ -277,7 +277,23 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("/home/water/.local/bin/wuwa-brainrot
 
 -- window state
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + V", function()
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    local win = hl.get_active_window()
+    local mon = hl.get_active_monitor()
+    if win and win.floating and mon then
+        local target_w = math.floor(mon.width * 0.7)
+        local target_h = math.floor(mon.height * 0.7)
+        hl.dispatch(hl.dsp.window.resize({ x = target_w, y = target_h, relative = false }))
+        local mx = mon.x or 0
+        local my = mon.y or 0
+        hl.dispatch(hl.dsp.window.move({
+            x = mx + math.floor((mon.width - target_w) / 2),
+            y = my + math.floor((mon.height - target_h) / 2),
+            relative = false,
+        }))
+    end
+end)
 hl.bind(mainMod .. " + A", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- focus movement (vim keys)
@@ -303,16 +319,20 @@ for i = 1, 9 do
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = key }))
 end
 
--- cycle workspaces with Super+Tab
-hl.bind(mainMod .. " + Tab", function()
-	local ws = hl.get_active_workspace()
-	if ws then
-		local next = ws.id + 1
-		if next > 9 then
-			next = 1
-		end
-		hl.dispatch(hl.dsp.focus({ workspace = tostring(next) }))
-	end
+-- Cycle the tiling layout on the active workspace (Super+X)
+-- Based on the Hyprland 0.57 Lua snippets wiki.
+hl.bind(mainMod .. " + X", function()
+    local layouts = { "dwindle", "master", "scrolling", "monocle" }
+    local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
+    if not ws then return end
+    local next_layout = "dwindle"
+    for i = 1, #layouts do
+        if layouts[i] == ws.tiled_layout then
+            next_layout = layouts[i % #layouts + 1]
+            break
+        end
+    end
+    hl.workspace_rule({ workspace = tostring(ws.id), layout = next_layout })
 end)
 
 -- special workspace / scratchpad
