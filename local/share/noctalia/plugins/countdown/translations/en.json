@@ -1,0 +1,5 @@
+{
+  "settings.max_events.label": "Events to show",
+  "settings.max_events.description": "How many upcoming dates to list on the desktop.",
+  "settings.title.label": "Widget title"
+}

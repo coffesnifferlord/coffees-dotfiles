@@ -1,0 +1,10 @@
+{
+  "settings.color.label": "Text color",
+  "settings.font_family.label": "Font family",
+  "settings.time_size.label": "Time size",
+  "settings.date_size.label": "Date size",
+  "settings.card_color.label": "Card color",
+  "settings.card_color.description": "Palette role with optional /alpha, or a hex color.",
+  "settings.card_radius.label": "Card radius",
+  "settings.padding.label": "Card padding"
+}

@@ -1,0 +1,28 @@
+id = "water/countdown"
+name = "Countdown"
+version = "1.0.0"
+plugin_api = 51
+author = "water"
+license = "MIT"
+icon = "calendar"
+description = "Desktop widget counting down to dates you add, with a description for each."
+tags = ["Desktop", "Calendar", "Countdown"]
+
+[[desktop_widget]]
+id = "countdown"
+entry = "desktop.luau"
+
+  [[desktop_widget.setting]]
+  key = "max_events"
+  type = "int"
+  label_key = "settings.max_events.label"
+  description_key = "settings.max_events.description"
+  default = 4
+  min = 1
+  max = 12
+
+  [[desktop_widget.setting]]
+  key = "title"
+  type = "string"
+  label_key = "settings.title.label"
+  default = "COUNTDOWN"

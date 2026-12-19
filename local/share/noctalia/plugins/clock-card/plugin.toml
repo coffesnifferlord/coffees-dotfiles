@@ -1,0 +1,64 @@
+id           = "water/clock-card"
+name         = "Clock Card"
+version      = "1.0.0"
+plugin_api   = 51
+author       = "water"
+license      = "MIT"
+icon         = "clock"
+description  = "Bold dark card clock with time and date, styled like a desktop riced clock widget."
+tags         = ["Desktop", "Clock"]
+
+[[desktop_widget]]
+id    = "card"
+entry = "widget.luau"
+
+[[setting]]
+key = "color"
+type = "color"
+label_key = "settings.color.label"
+default = "#ffffff"
+
+[[setting]]
+key = "font_family"
+type = "string"
+label_key = "settings.font_family.label"
+default = "Inter"
+
+[[setting]]
+key = "time_size"
+type = "int"
+label_key = "settings.time_size.label"
+default = 34
+min = 12
+max = 96
+
+[[setting]]
+key = "date_size"
+type = "int"
+label_key = "settings.date_size.label"
+default = 20
+min = 8
+max = 72
+
+[[setting]]
+key = "card_color"
+type = "string"
+label_key = "settings.card_color.label"
+description_key = "settings.card_color.description"
+default = "transparent"
+
+[[setting]]
+key = "card_radius"
+type = "int"
+label_key = "settings.card_radius.label"
+default = 14
+min = 0
+max = 40
+
+[[setting]]
+key = "padding"
+type = "int"
+label_key = "settings.padding.label"
+default = 14
+min = 0
+max = 48

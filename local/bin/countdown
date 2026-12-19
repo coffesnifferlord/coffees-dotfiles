@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Manage dates for the Noctalia Countdown desktop widget.
+
+Usage:
+  countdown add YYYY-MM-DD "what is on this date"
+  countdown list
+  countdown remove YYYY-MM-DD
+  countdown edit          (open the JSON file in $EDITOR)
+"""
+import json
+import os
+import sys
+from datetime import date
+
+FILE = os.path.expanduser("~/.local/state/noctalia/countdowns.json")
+
+
+def load():
+    try:
+        with open(FILE) as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return data
+    except (OSError, ValueError):
+        pass
+    return []
+
+
+def save(items):
+    os.makedirs(os.path.dirname(FILE), exist_ok=True)
+    with open(FILE, "w") as f:
+        json.dump(items, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def valid(value):
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return
+
+    cmd = args[0]
+    items = load()
+
+    if cmd == "add":
+        if len(args) < 2 or not valid(args[1]):
+            sys.exit("usage: countdown add YYYY-MM-DD \"description\"")
+        day = args[1]
+        label = " ".join(args[2:]).strip()
+        if not label:
+            sys.exit("please add a description in quotes")
+        items = [x for x in items if not (isinstance(x, dict) and x.get("date") == day)]
+        items.append({"date": day, "label": label})
+        items.sort(key=lambda x: x.get("date", ""))
+        save(items)
+        print(f"added {day}: {label}")
+
+    elif cmd == "list":
+        if not items:
+            print("no dates yet")
+        for x in items:
+            print(f"{x.get('date', '?')}  {x.get('label', '')}")
+
+    elif cmd == "remove":
+        if len(args) < 2:
+            sys.exit("usage: countdown remove YYYY-MM-DD")
+        day = args[1]
+        kept = [x for x in items if not (isinstance(x, dict) and x.get("date") == day)]
+        if len(kept) == len(items):
+            sys.exit(f"no entry for {day}")
+        save(kept)
+        print(f"removed {day}")
+
+    elif cmd == "edit":
+        editor = os.environ.get("EDITOR", "nvim")
+        os.makedirs(os.path.dirname(FILE), exist_ok=True)
+        if not os.path.exists(FILE):
+            with open(FILE, "w") as f:
+                f.write("[]\n")
+        os.execvp(editor, [editor, FILE])
+
+    else:
+        sys.exit(f"unknown command: {cmd}")
+
+
+if __name__ == "__main__":
+    main()

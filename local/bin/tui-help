@@ -29,6 +29,7 @@ entry fzf          "Fuzzy finder for files, history, command output"     "fzf"
 
 # Learning / reference
 entry gtypist      "Typing tutor / keyboard practice lessons"            "gtypist"
+entry countdown    "Manage dates for the desktop countdown widget"         "countdown list"
 entry dt           "Dictionary lookup (dictionary-tui)"                  "dt <word>"
 entry wiki-tui     "Wikipedia browser"                                   "wiki-tui"
 entry obsidian-tui "Browse/edit an Obsidian vault in the terminal"       "obsidian-tui <vault>"
