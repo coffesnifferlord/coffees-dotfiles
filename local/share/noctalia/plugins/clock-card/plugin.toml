@@ -63,7 +63,7 @@ default = 14
 min = 0
 max = 48
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "shadow"
 type = "bool"
 label_key = "settings.shadow.label"
