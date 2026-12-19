@@ -10,6 +10,8 @@ local function render()
   local cardColor = noctalia.getConfig("card_color") or "transparent"
   local radius = tonumber(noctalia.getConfig("card_radius")) or 14
   local padding = tonumber(noctalia.getConfig("padding")) or 14
+  local shadow = noctalia.getConfig("shadow")
+  if shadow == nil then shadow = true end
   -- "transparent" (or a 0 alpha) means draw the text straight on the wallpaper.
   local transparent = cardColor == "transparent" or cardColor == "none" or cardColor == ""
     or string.match(cardColor, "/0$") ~= nil or string.match(cardColor, "#%x%x%x%x%x%x%x%x$") ~= nil
@@ -23,8 +25,8 @@ local function render()
     box.radius = radius
   end
   desktopWidget.render(ui.column(box, {
-    ui.label({ text = time, fontSize = timeSize, fontWeight = "heavy", fontFamily = font, color = color }),
-    ui.label({ text = date, fontSize = dateSize, fontWeight = "heavy", fontFamily = font, color = color }),
+    ui.label({ text = time, fontSize = timeSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
+    ui.label({ text = date, fontSize = dateSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
   }))
 end
 

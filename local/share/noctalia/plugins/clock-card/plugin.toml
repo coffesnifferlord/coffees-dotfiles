@@ -62,3 +62,10 @@ label_key = "settings.padding.label"
 default = 14
 min = 0
 max = 48
+
+[[setting]]
+key = "shadow"
+type = "bool"
+label_key = "settings.shadow.label"
+description_key = "settings.shadow.description"
+default = true
