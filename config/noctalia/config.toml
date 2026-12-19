@@ -69,6 +69,10 @@ hook_async = true
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/dooit.py"
 output_path = "$XDG_CONFIG_HOME/dooit/config.py"
 
+[theme.templates.user.mirador]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/mirador.toml"
+output_path = "$XDG_CONFIG_HOME/mirador/themes/noctalia.toml"
+
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"
