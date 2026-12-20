@@ -2,7 +2,7 @@
   --spice-main-elevated: var(--spice-main);
   --spice-highlight: var(--spice-main-secondary);
   --spice-highlight-elevated: var(--spice-main-secondary);
-  --mango-radius: 4px;
+  --mango-radius: 0px;
 }
 /* 
 -------------
@@ -415,7 +415,7 @@ input {
 
 /* change scrollbar appearance */
 .os-theme-spotify.os-host-transition > .os-scrollbar-vertical > .os-scrollbar-track > .os-scrollbar-handle {
-  border-radius: 4px;
+  border-radius: 0px;
   width: 6px;
   background-color: var(--spice-button-disabled);
 }
