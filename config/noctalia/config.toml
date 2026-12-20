@@ -80,7 +80,7 @@ output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
 wallpaper_changed = ["nohup \"$HOME/.local/bin/noctalia-auto-scheme.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
-colors_changed = []
-theme_mode_changed = []
+colors_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
+theme_mode_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
 
 
