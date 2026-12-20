@@ -72,6 +72,7 @@ output_path = "$XDG_CONFIG_HOME/dooit/config.py"
 [theme.templates.user.mirador]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/mirador.toml"
 output_path = "$XDG_CONFIG_HOME/mirador/themes/noctalia.toml"
+post_hook = "bash ~/.local/bin/mirador-reload.sh"
 
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
