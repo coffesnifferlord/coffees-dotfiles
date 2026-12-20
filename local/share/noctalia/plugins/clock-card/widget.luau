@@ -19,14 +19,41 @@ local function render()
   local time = noctalia.formatTime("{:%I:%M %p}")
   local date = noctalia.formatTime("{:%a %d %b}"):upper()
 
+  -- Noctalia's built-in label shadow has a fixed softness/offset. Draw a dark,
+  -- offset duplicate behind each line for a noticeably stronger drop shadow.
+  local OFF = 3
+  local function shadowedLabel(text, fontSize)
+    return ui.column({ gap = 0 }, {
+      ui.label({
+        text = text,
+        fontSize = fontSize,
+        fontWeight = "heavy",
+        fontFamily = font,
+        color = "#000000cc",
+        translateX = OFF,
+        translateY = OFF,
+        height = 0,
+        shadow = false,
+      }),
+      ui.label({
+        text = text,
+        fontSize = fontSize,
+        fontWeight = "heavy",
+        fontFamily = font,
+        color = color,
+        shadow = shadow,
+      }),
+    })
+  end
+
   local box = { gap = 4, align = "center", padding = padding }
   if not transparent then
     box.fill = cardColor
     box.radius = radius
   end
   desktopWidget.render(ui.column(box, {
-    ui.label({ text = time, fontSize = timeSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
-    ui.label({ text = date, fontSize = dateSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
+    shadowedLabel(time, timeSize),
+    shadowedLabel(date, dateSize),
   }))
 end
 
