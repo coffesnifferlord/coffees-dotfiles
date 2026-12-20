@@ -2,7 +2,7 @@
   --spice-main-elevated: var(--spice-main);
   --spice-highlight: var(--spice-main-secondary);
   --spice-highlight-elevated: var(--spice-main-secondary);
-  --mango-radius: 0px;
+  --mango-radius: 4px;
 }
 /* 
 -------------
@@ -288,7 +288,7 @@ html.fullscreen .main-playPauseButton-button svg {
 
 .x-progressBar-progressBarBg {
   background-color: var(--spice-button-disabled);
-  border-radius: 0px;
+  border-radius: 4px;
 }
 
 /* matching button colors */
@@ -415,7 +415,7 @@ input {
 
 /* change scrollbar appearance */
 .os-theme-spotify.os-host-transition > .os-scrollbar-vertical > .os-scrollbar-track > .os-scrollbar-handle {
-  border-radius: 0px;
+  border-radius: 4px;
   width: 6px;
   background-color: var(--spice-button-disabled);
 }
@@ -893,18 +893,18 @@ html #Desktop_LeftSidebar_Id { width: var(--left-sidebar-width, 200px) !importan
 
 /* --- Square everything: override Spotify's built-in Encore radii --- */
 :root, html, body {
-  --mango-radius: 0px !important;
-  --encore-corner-radius-base: 0px !important;
-  --encore-corner-radius-smaller: 0px !important;
-  --encore-corner-radius-smaller-2: 0px !important;
-  --encore-corner-radius-larger: 0px !important;
-  --encore-corner-radius-larger-2: 0px !important;
-  --encore-corner-radius-larger-3: 0px !important;
-  --encore-border-radius-rounded: 0px !important;
-  --encore-border-radius-thin: 0px !important;
-  --section-border-radius: 0px !important;
-  --box-border-radius: 0px !important;
-  --cinema-mode-border-radius: 0px !important;
-  --progress-bar-radius: 0px !important;
+  --mango-radius: 4px !important;
+  --encore-corner-radius-base: 4px !important;
+  --encore-corner-radius-smaller: 4px !important;
+  --encore-corner-radius-smaller-2: 4px !important;
+  --encore-corner-radius-larger: 4px !important;
+  --encore-corner-radius-larger-2: 4px !important;
+  --encore-corner-radius-larger-3: 4px !important;
+  --encore-border-radius-rounded: 4px !important;
+  --encore-border-radius-thin: 4px !important;
+  --section-border-radius: 4px !important;
+  --box-border-radius: 4px !important;
+  --cinema-mode-border-radius: 4px !important;
+  --progress-bar-radius: 4px !important;
 }
-*, *::before, *::after { border-radius: 0 !important; }
+*, *::before, *::after { border-radius: 4px !important; }
