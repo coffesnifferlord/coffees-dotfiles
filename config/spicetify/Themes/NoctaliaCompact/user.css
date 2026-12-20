@@ -890,3 +890,21 @@ html #Desktop_LeftSidebar_Id { width: var(--left-sidebar-width, 200px) !importan
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* --- Square everything: override Spotify's built-in Encore radii --- */
+:root, html, body {
+  --mango-radius: 0px !important;
+  --encore-corner-radius-base: 0px !important;
+  --encore-corner-radius-smaller: 0px !important;
+  --encore-corner-radius-smaller-2: 0px !important;
+  --encore-corner-radius-larger: 0px !important;
+  --encore-corner-radius-larger-2: 0px !important;
+  --encore-corner-radius-larger-3: 0px !important;
+  --encore-border-radius-rounded: 0px !important;
+  --encore-border-radius-thin: 0px !important;
+  --section-border-radius: 0px !important;
+  --box-border-radius: 0px !important;
+  --cinema-mode-border-radius: 0px !important;
+  --progress-bar-radius: 0px !important;
+}
+*, *::before, *::after { border-radius: 0 !important; }
