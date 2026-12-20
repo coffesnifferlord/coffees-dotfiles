@@ -15,8 +15,8 @@ auto_sync = true
 [theme]
 mode = "dark"
 shell_mode = "follow"
-source = "custom"
-custom_palette = "Wallust"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
 pure_black_dark = true
 sync_color_scheme = true
 
@@ -79,7 +79,7 @@ input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
-wallpaper_changed = ["nohup \"$HOME/.local/bin/palette-auto.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
+wallpaper_changed = []
 colors_changed = []
 theme_mode_changed = []
 
