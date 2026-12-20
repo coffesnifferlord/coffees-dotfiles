@@ -12,19 +12,19 @@ tags         = ["Desktop", "Clock"]
 id    = "card"
 entry = "widget.luau"
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "color"
 type = "color"
 label_key = "settings.color.label"
 default = "#ffffff"
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "font_family"
 type = "string"
 label_key = "settings.font_family.label"
 default = "Inter"
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "time_size"
 type = "int"
 label_key = "settings.time_size.label"
@@ -32,7 +32,7 @@ default = 64
 min = 12
 max = 96
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "date_size"
 type = "int"
 label_key = "settings.date_size.label"
@@ -40,14 +40,14 @@ default = 28
 min = 8
 max = 72
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "card_color"
 type = "string"
 label_key = "settings.card_color.label"
 description_key = "settings.card_color.description"
 default = "transparent"
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "card_radius"
 type = "int"
 label_key = "settings.card_radius.label"
@@ -55,7 +55,7 @@ default = 0
 min = 0
 max = 40
 
-[[setting]]
+[[desktop_widget.setting]]
 key = "padding"
 type = "int"
 label_key = "settings.padding.label"

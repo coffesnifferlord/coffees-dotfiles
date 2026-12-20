@@ -24,43 +24,9 @@ local function render()
     box.fill = cardColor
     box.radius = radius
   end
-  -- Noctalia's built-in label shadow has a fixed, barely visible offset.
-  -- Stack a few very faint, 1-2 px offset copies to make a soft drop shadow
-  -- instead of one hard duplicate. All shadow layers have zero layout height,
-  -- so only the real text determines the widget box size.
-  local OFFSETS = { {1,1}, {2,2}, {1,2}, {2,1}, {0,2}, {2,0} }
-  local function softLabel(text, fontSize)
-    if not shadow then
-      return ui.label({ text = text, fontSize = fontSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = false })
-    end
-    local layers = {}
-    for _, o in ipairs(OFFSETS) do
-      table.insert(layers, ui.label({
-        text = text,
-        fontSize = fontSize,
-        fontWeight = "heavy",
-        fontFamily = font,
-        color = "#0000002e",
-        translateX = o[1],
-        translateY = o[2],
-        height = 0,
-        shadow = false,
-      }))
-    end
-    table.insert(layers, ui.label({
-      text = text,
-      fontSize = fontSize,
-      fontWeight = "heavy",
-      fontFamily = font,
-      color = color,
-      shadow = false,
-    }))
-    return ui.column({ gap = 0 }, layers)
-  end
-
   desktopWidget.render(ui.column(box, {
-    softLabel(time, timeSize),
-    softLabel(date, dateSize),
+    ui.label({ text = time, fontSize = timeSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
+    ui.label({ text = date, fontSize = dateSize, fontWeight = "heavy", fontFamily = font, color = color, shadow = shadow }),
   }))
 end
 
