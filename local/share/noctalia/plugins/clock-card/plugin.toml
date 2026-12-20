@@ -28,7 +28,7 @@ default = "Inter"
 key = "time_size"
 type = "int"
 label_key = "settings.time_size.label"
-default = 34
+default = 64
 min = 12
 max = 96
 
@@ -36,7 +36,7 @@ max = 96
 key = "date_size"
 type = "int"
 label_key = "settings.date_size.label"
-default = 20
+default = 28
 min = 8
 max = 72
 
@@ -51,7 +51,7 @@ default = "transparent"
 key = "card_radius"
 type = "int"
 label_key = "settings.card_radius.label"
-default = 14
+default = 0
 min = 0
 max = 40
 
@@ -59,7 +59,7 @@ max = 40
 key = "padding"
 type = "int"
 label_key = "settings.padding.label"
-default = 14
+default = 18
 min = 0
 max = 48
 
