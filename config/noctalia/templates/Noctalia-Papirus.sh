@@ -71,6 +71,29 @@ PY
     git -C "$THEME_DIR" commit -q -am "color $BRANCH"
 fi
 
+# App identity overrides: TLauncher wears the Minecraft icon, limusic wears
+# the YouTube Music icon. The git reset above wipes these each color change,
+# so re-apply them here on every run (launcher + tray lookups).
+for d in "$THEME_DIR"/*/apps; do
+    [ -f "$d/minecraft.svg" ] && cp -f "$d/minecraft.svg" "$d/tlauncher.svg"
+    if [ -f "$d/youtube-music.svg" ]; then
+        cp -f "$d/youtube-music.svg" "$d/limusic-app.svg"
+        cp -f "$d/youtube-music.svg" "$d/limusic.svg"
+    fi
+    if [ -f "$d/minecraft.svg" ] && command -v rsvg-convert >/dev/null 2>&1; then
+        size=$(basename "$(dirname "$d")")
+        case "$size" in *@2x) size="${size%@2x}";; esac
+        rsvg-convert -w "${size%x*}" -h "${size%x*}" "$d/minecraft.svg" -o "$d/tlauncher.png" 2>/dev/null
+    fi
+done
+for d in "$THEME_DIR"/*/panel; do
+    if [ -f "$d/youtube-music-tray.svg" ]; then
+        cp -f "$d/youtube-music-tray.svg" "$d/limusic-app-tray.svg"
+        cp -f "$d/youtube-music-tray.svg" "$d/limusic-tray.svg"
+        cp -f "$d/youtube-music-tray.svg" "$d/tlauncher-tray.svg"
+    fi
+done
+
 gtk-update-icon-cache -f -t "$THEME_DIR" 2>/dev/null
 
 # always re-pin: bounce off hicolor to force consumers to re-read, end on THEME_NAME
