@@ -100,7 +100,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 0,
+		rounding = 3,
 		rounding_power = 2,
 
 		-- Change transparency of focused and unfocused windows
@@ -109,7 +109,7 @@ hl.config({
 
 		shadow = {
 			enabled = true,
-			range = 14,
+			range = 8,
 			render_power = 3,
 			color = 0xff000000,
 		},
@@ -141,8 +141,8 @@ hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 3.125, bezier = "smooth" })
 hl.animation({ leaf = "windows", enabled = true, speed = 3.125, bezier = "smooth" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 3.333, bezier = "smooth", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 4.545, bezier = "smoothclose", style = "slide" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 3.333, bezier = "smooth", style = "slidevert" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 4.545, bezier = "smoothclose", style = "slidevert" })
 hl.animation({ leaf = "fadeIn", enabled = true, speed = 3.333, bezier = "smooth" })
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 4.545, bezier = "smoothclose" })
 hl.animation({ leaf = "fade", enabled = true, speed = 3.846, bezier = "smooth" })
@@ -150,8 +150,8 @@ hl.animation({ leaf = "layers", enabled = true, speed = 3.846, bezier = "smooth"
 hl.animation({ leaf = "layersIn", enabled = true, speed = 3.846, bezier = "smooth" })
 hl.animation({ leaf = "layersOut", enabled = true, speed = 4.545, bezier = "smoothclose" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3.846, bezier = "smooth" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 3.846, bezier = "smooth" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4.545, bezier = "smoothclose" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 3.846, bezier = "smooth", style = "slidevert" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4.545, bezier = "smoothclose", style = "slidevert" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
@@ -276,25 +276,26 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(nc .. "panel-toggle faminec/c
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(nc .. "session lock"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(nc .. "screenshot-region"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("/home/water/.local/bin/wuwa-brainrot.sh"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("/home/water/.local/bin/lowpaper-audio-toggle.py"))
 
 -- window state
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + V", function()
-    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-    local win = hl.get_active_window()
-    local mon = hl.get_active_monitor()
-    if win and win.floating and mon then
-        local target_w = math.floor(mon.width * 0.7)
-        local target_h = math.floor(mon.height * 0.7)
-        hl.dispatch(hl.dsp.window.resize({ x = target_w, y = target_h, relative = false }))
-        local mx = mon.x or 0
-        local my = mon.y or 0
-        hl.dispatch(hl.dsp.window.move({
-            x = mx + math.floor((mon.width - target_w) / 2),
-            y = my + math.floor((mon.height - target_h) / 2),
-            relative = false,
-        }))
-    end
+	hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+	local win = hl.get_active_window()
+	local mon = hl.get_active_monitor()
+	if win and win.floating and mon then
+		local target_w = math.floor(mon.width * 0.7)
+		local target_h = math.floor(mon.height * 0.7)
+		hl.dispatch(hl.dsp.window.resize({ x = target_w, y = target_h, relative = false }))
+		local mx = mon.x or 0
+		local my = mon.y or 0
+		hl.dispatch(hl.dsp.window.move({
+			x = mx + math.floor((mon.width - target_w) / 2),
+			y = my + math.floor((mon.height - target_h) / 2),
+			relative = false,
+		}))
+	end
 end)
 hl.bind(mainMod .. " + A", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
@@ -324,17 +325,19 @@ end
 -- Cycle the tiling layout on the active workspace (Super+X)
 -- Based on the Hyprland 0.57 Lua snippets wiki.
 hl.bind(mainMod .. " + X", function()
-    local layouts = { "dwindle", "master", "scrolling", "monocle" }
-    local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
-    if not ws then return end
-    local next_layout = "dwindle"
-    for i = 1, #layouts do
-        if layouts[i] == ws.tiled_layout then
-            next_layout = layouts[i % #layouts + 1]
-            break
-        end
-    end
-    hl.workspace_rule({ workspace = tostring(ws.id), layout = next_layout })
+	local layouts = { "dwindle", "master", "scrolling", "monocle" }
+	local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
+	if not ws then
+		return
+	end
+	local next_layout = "dwindle"
+	for i = 1, #layouts do
+		if layouts[i] == ws.tiled_layout then
+			next_layout = layouts[i % #layouts + 1]
+			break
+		end
+	end
+	hl.workspace_rule({ workspace = tostring(ws.id), layout = next_layout })
 end)
 
 -- special workspace / scratchpad
@@ -380,7 +383,7 @@ hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
 
 -- Keep the first five workspaces alive (Mango-style persistence)
 for i = 1, 5 do
-    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+	hl.workspace_rule({ workspace = tostring(i), persistent = true })
 end
 
 -- See https://wiki.hypr.land/configuring/core/rules/
