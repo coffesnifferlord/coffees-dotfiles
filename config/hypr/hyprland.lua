@@ -276,7 +276,6 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(nc .. "panel-toggle faminec/c
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(nc .. "session lock"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(nc .. "screenshot-region"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("/home/water/.local/bin/wuwa-brainrot.sh"))
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("/home/water/.local/bin/lowpaper-audio-toggle.py"))
 
 -- window state
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
