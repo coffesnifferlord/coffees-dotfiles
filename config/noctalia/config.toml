@@ -74,10 +74,6 @@ input_path = "$XDG_CONFIG_HOME/noctalia/templates/mirador.toml"
 output_path = "$XDG_CONFIG_HOME/mirador/themes/noctalia.toml"
 post_hook = "bash ~/.local/bin/mirador-reload.sh"
 
-[theme.templates.user.limusic]
-input_path = "$XDG_CONFIG_HOME/noctalia/templates/limusic.css"
-output_path = "$XDG_CONFIG_HOME/limusic/matugen.css"
-
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"
