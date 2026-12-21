@@ -59,6 +59,7 @@ show_label = false
 input_path  = "~/.config/noctalia/templates/Noctalia-Papirus.sh"
 output_path = "~/.cache/noctalia/Noctalia-Papirus-apply.sh"
 post_hook   = "bash ~/.cache/noctalia/Noctalia-Papirus-apply.sh"
+hook_async  = true
 
 [theme.templates.user.obsidian_lifeos]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/obsidian-lifeos.css"
@@ -88,7 +89,7 @@ output_path = "~/.config/qutebrowser/startpage/noctalia.css"
 
 [hooks]
 wallpaper_changed = ["nohup \"$HOME/.local/bin/noctalia-auto-scheme.sh\" \"$NOCTALIA_WALLPAPER_PATH\" >/dev/null 2>&1 &"]
-colors_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
-theme_mode_changed = ["/home/water/.local/bin/kk-sync-colors.py"]
+colors_changed = ["nohup /home/water/.local/bin/kk-sync-colors.py >/dev/null 2>&1 &"]
+theme_mode_changed = ["nohup /home/water/.local/bin/kk-sync-colors.py >/dev/null 2>&1 &"]
 
 
