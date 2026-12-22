@@ -1,5 +1,5 @@
-/* Square corners everywhere in LibreWolf's UI */
-* { border-radius: 0 !important; }
+/* Rounded corners: 3px */
+* { border-radius: 3px !important; }
 
 /* Hide minimize, maximize and close buttons */
 .titlebar-buttonbox-container {
