@@ -21,3 +21,9 @@
 @import 'colors.css';
 
 @import url("noctalia.css");
+
+/* Uniform surfaces: sidebars and cards match the window colour. */
+@define-color sidebar_bg_color @theme_bg_color;
+@define-color secondary_sidebar_bg_color @theme_bg_color;
+@define-color popover_bg_color @theme_bg_color;
+@define-color card_bg_color @theme_bg_color;
