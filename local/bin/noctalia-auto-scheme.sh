@@ -28,13 +28,17 @@ fi
 sat=$(python3 - "$wall" <<'PY' 2>/dev/null
 import sys
 from PIL import Image
-im = Image.open(sys.argv[1]).convert('HSV').resize((160, 90))
-s = [p[1] for p in im.get_flattened_data()]
-print(f"{sum(s) / len(s) / 255:.4f}")
+im = Image.open(sys.argv[1]).convert('RGB').resize((160, 90))
+px = im.get_flattened_data()
+# Mean chroma (max-min per pixel): near 0 for black-and-white art whatever
+# its brightness. HSV saturation is not used: almost-black pixels report a
+# huge saturation for a tiny tint, so dark monochrome walls looked colorful.
+n = len(px)
+print(f"{sum(max(p) - min(p) for p in px) / n / 255:.4f}")
 PY
 ) || { echo "auto-scheme: saturation check failed" >&2; exit 0; }
 
-if awk -v s="$sat" 'BEGIN { exit !(s < 0.12) }'; then
+if awk -v s="$sat" 'BEGIN { exit !(s < 0.02) }'; then
   scheme="m3-monochrome"
 else
   scheme="m3-content"
