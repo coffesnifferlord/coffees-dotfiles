@@ -50,6 +50,7 @@ alias kk="/home/water/.local/bin/kk"
 alias kkk="/home/water/.local/bin/kkk"
 alias ff="fastfetch"
 alias help="/home/water/.local/bin/tui-help"
+alias ot="obsidian-tui /home/water/Documents/LifeOS"
 
 # Cloudflare WARP
 alias warp='warp-cli'
