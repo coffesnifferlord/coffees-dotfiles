@@ -75,6 +75,10 @@ input_path = "$XDG_CONFIG_HOME/noctalia/templates/mirador.toml"
 output_path = "$XDG_CONFIG_HOME/mirador/themes/noctalia.toml"
 post_hook = "bash ~/.local/bin/mirador-reload.sh"
 
+[theme.templates.user.ytm_rs_compact]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/ytm-rs-compact.json"
+output_path = "$XDG_DATA_HOME/ytm-rs/themes/noctalia-compact.json"
+
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"

@@ -1,0 +1,54 @@
+{
+  "id": "noctalia-compact",
+  "name": "Noctalia Compact",
+  "creators": ["water"],
+  "blurb": "Tight layout with 4px corners and a flat background, coloured from Noctalia.",
+  "source": "Noctalia palette",
+  "accent": "{{ colors.primary.default.hex }}",
+  "background": {
+    "mode": "solid",
+    "solid": "{{ colors.surface.default.hex }}"
+  },
+  "cover": {
+    "radius": 4
+  },
+  "now_playing": {
+    "title_px": 22,
+    "artist_px": 14
+  },
+  "chrome": {
+    "radius": 8,
+    "bar_height": 60,
+    "bar_radius": 8,
+    "bar_margin": [8, 8]
+  },
+  "app": {
+    "text_color": "{{ colors.on_surface.default.hex }}",
+    "text_dim": "{{ colors.on_surface_variant.default.hex }}",
+    "menu_color": "{{ colors.surface_container_low.default.hex }}",
+    "card_radius": 4,
+    "thumb_radius": 4,
+    "panel_radius": 4,
+    "menu_radius": 4,
+    "chip_radius": 4,
+    "search_radius": 4,
+    "heading_px": 20,
+    "header_title_px": 32,
+    "row_look": {
+      "height": 44,
+      "thumb_px": 32,
+      "pad": 6,
+      "radius": 4
+    },
+    "nav_item": {
+      "height": 34,
+      "side_margin": 4
+    },
+    "menu_look": {
+      "row_px": 32
+    },
+    "card_look": {
+      "title_px": 13
+    }
+  }
+}
