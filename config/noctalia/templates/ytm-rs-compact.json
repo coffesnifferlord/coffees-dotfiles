@@ -1,7 +1,9 @@
 {
   "id": "noctalia-compact",
   "name": "Noctalia Compact",
-  "creators": ["water"],
+  "creators": [
+    "water"
+  ],
   "blurb": "Tight layout with 4px corners and a flat background, coloured from Noctalia.",
   "source": "Noctalia palette",
   "accent": "{{ colors.primary.default.hex }}",
@@ -17,10 +19,13 @@
     "artist_px": 14
   },
   "chrome": {
-    "radius": 8,
+    "radius": 4,
     "bar_height": 60,
     "bar_radius": 8,
-    "bar_margin": [8, 8]
+    "bar_margin": [
+      8,
+      8
+    ]
   },
   "app": {
     "text_color": "{{ colors.on_surface.default.hex }}",
@@ -42,10 +47,12 @@
     },
     "nav_item": {
       "height": 34,
-      "side_margin": 4
+      "side_margin": 4,
+      "radius": 4
     },
     "menu_look": {
-      "row_px": 32
+      "row_px": 32,
+      "row_radius": 4
     },
     "card_look": {
       "title_px": 13
