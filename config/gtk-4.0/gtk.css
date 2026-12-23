@@ -1,0 +1,24 @@
+@import url("dank-colors.css");
+/* Monochrome override */
+@define-color accent_color #aaaaaa;
+@define-color accent_bg_color #888888;
+@define-color accent_fg_color #000000;
+@define-color window_bg_color #111111;
+@define-color window_fg_color #e6e6e6;
+@define-color view_bg_color #0c0c0c;
+@define-color view_fg_color #e6e6e6;
+@define-color headerbar_bg_color #141414;
+@define-color headerbar_fg_color #e6e6e6;
+@define-color card_bg_color #1a1a1a;
+@define-color card_fg_color #e6e6e6;
+@define-color popover_bg_color #1a1a1a;
+@define-color popover_fg_color #e6e6e6;
+@define-color dialog_bg_color #141414;
+@define-color dialog_fg_color #e6e6e6;
+@define-color sidebar_bg_color #101010;
+@define-color sidebar_fg_color #e6e6e6;
+@define-color borders #3a3a3a;
+
+@import 'colors.css';
+
+@import url("noctalia.css");
