@@ -38,7 +38,7 @@ print(f"{sum(max(p) - min(p) for p in px) / n / 255:.4f}")
 PY
 ) || { echo "auto-scheme: saturation check failed" >&2; exit 0; }
 
-if awk -v s="$sat" 'BEGIN { exit !(s < 0.02) }'; then
+if awk -v s="$sat" 'BEGIN { exit !(s < 0.11) }'; then
   scheme="m3-monochrome"
 else
   scheme="m3-content"

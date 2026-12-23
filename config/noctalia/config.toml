@@ -79,6 +79,11 @@ post_hook = "bash ~/.local/bin/mirador-reload.sh"
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/ytm-rs-compact.json"
 output_path = "$XDG_DATA_HOME/ytm-rs/themes/noctalia-compact.json"
 
+[theme.templates.user.helium]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/helium-colors.json"
+output_path = "$XDG_STATE_HOME/noctalia/helium-colors.json"
+post_hook = "python3 $HOME/.local/bin/helium-theme-apply.py"
+
 [theme.templates.user.qutebrowser_startpage]
 input_path  = "~/.config/noctalia/templates/qutebrowser-startpage.css"
 output_path = "~/.config/qutebrowser/startpage/noctalia.css"
