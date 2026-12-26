@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Noctalia-native palette selection based on wallpaper saturation.
-#   grayscale wallpaper -> m3-monochrome (Noctalia's own scheme)
-#   colored wallpaper   -> m3-content
+# Noctalia-native palette selection based on wallpaper chroma and tint coverage.
+#   monochrome wallpaper -> m3-monochrome (Noctalia's own scheme)
+#   tinted/muted-color wallpaper (e.g. purple) -> m3-content
 set -eu
 
 STATE="$HOME/.local/state/noctalia/settings.toml"
@@ -25,23 +25,32 @@ fi
 
 [ -f "$wall" ] || { echo "auto-scheme: wallpaper not found: $wall" >&2; exit 0; }
 
-sat=$(python3 - "$wall" <<'PY' 2>/dev/null
+metrics=$(python3 - "$wall" <<'PY' 2>/dev/null
 import sys
 from PIL import Image
 im = Image.open(sys.argv[1]).convert('RGB').resize((160, 90))
 px = im.get_flattened_data()
-# Mean chroma (max-min per pixel): near 0 for black-and-white art whatever
-# its brightness. HSV saturation is not used: almost-black pixels report a
-# huge saturation for a tiny tint, so dark monochrome walls looked colorful.
+# Mean chroma and tinted-pixel coverage, both from (max-min)/255:
+# - HSV saturation is unusable on dark art (near-black pixels with a tiny
+#   tint report huge saturation).
+# - Mean chroma alone is too low for muted purple/blue artwork that is
+#   genuinely tinted across most of the image, so it got forced to grayscale.
+# Truly monochrome walls have either near-zero mean chroma or almost no
+# pixels with a visible tint; muted purple walls have high tinted coverage.
 n = len(px)
-print(f"{sum(max(p) - min(p) for p in px) / n / 255:.4f}")
+chroma = [(max(p) - min(p)) / 255 for p in px]
+mean = sum(chroma) / n
+coverage = sum(1 for c in chroma if c > 0.06) / n
+print(f"{mean:.4f} {coverage:.4f}")
 PY
-) || { echo "auto-scheme: saturation check failed" >&2; exit 0; }
+) || { echo "auto-scheme: color check failed" >&2; exit 0; }
 
-if awk -v s="$sat" 'BEGIN { exit !(s < 0.11) }'; then
+read -r chroma coverage <<< "$metrics"
+mono=$(awk -v c="$chroma" -v f="$coverage" 'BEGIN { print (c < 0.02 || f < 0.15) ? 1 : 0 }')
+if [ "$mono" = 1 ]; then
   scheme="m3-monochrome"
 else
   scheme="m3-content"
 fi
 noctalia msg color-scheme-set wallpaper "$scheme" >/dev/null 2>&1 || true
-echo "auto-scheme: saturation=$sat -> $scheme"
+echo "auto-scheme: chroma=$chroma tinted=$coverage -> $scheme"
